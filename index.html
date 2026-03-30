@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoInfo Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="navbar"> 
+        <div id="logo"><i class="fa-brands fa-bitcoin"></i> CryptoInfo</div>
+        <div class="nav-item"><b>Buy Crypto</b></div>
+        <div class="nav-item"><b>Sell Crypto</b></div>
+        <div class="nav-item"><b>Trade</b></div>
+       <select id="country">
+  <option value="inr"><b>INR (₹)</b></option>
+  <option value="usd" selected><b>USD ($)</b></option>
+  <option value="eur"><b>EUR (€)</b></option>
+  <option value="gbp"><b>GBP (£)</b></option>
+</select>
+    </div>
+
+    <h1 id="trendingheading"><i>Trending Crypto</i></h1>
+    
+    <div id="slider-wrapper">
+        <div id="topcryptocontaine">
+            </div>
+    </div>
+
+    <div id="search-option">
+        <input placeholder="Search crypto..." id="search-input">
+        <div id="searchsign"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+    </div>
+
+    <table id="crypto-table">
+        <thead>
+            <tr>
+                <th>Logo</th>
+                <th>Name</th>
+                <th>Price (USD)</th>
+                <th>24h Change</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div id="pagination">
+        <button id="prevPage" class="nav-item">Prev</button>
+        <span id="pageNumber">Page 1</span>
+        <button id="nextPage" class="nav-item">Next</button>
+    </div>
+
+    <div id="coinModal">
+        <h2 id="modalTitle">Coin Details</h2>
+        <canvas id="coinChart"></canvas>
+        <button onclick="closeModal()" id="close-btn">Close</button>
+    </div>
+    <div id="chat-widget">
+    <div id="chat-header" onclick="toggleChat()">
+        <span><i class="fa-solid fa-robot"></i> Crypto Assistant</span>
+        <i class="fa-solid fa-chevron-up" id="chat-icon"></i>
+    </div>
+    <div id="chat-body" style="display: none;">
+        <div id="chat-messages">
+            <div class="bot-msg">Hi! I'm your Crypto Bot. Ask me about prices or market trends!</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="user-msg" placeholder="Type a message...">
+            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+<div id="grid-container"></div>
+<button id="send-btn" onclick="sendMessage()">
+    <i class="fa-solid fa-paper-plane"></i> 
+</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
