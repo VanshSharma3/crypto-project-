@@ -1,5 +1,3 @@
-const GROQ_API_KEY = "api key here ";
-
 let currentCurrency = 'usd'; 
 let currencySymbol = '$';
 let currentPage = 1;
@@ -176,7 +174,7 @@ function closeModal() {
     if (modal) modal.style.display = "none"; 
 }
 
-// 7. PRO AI ASSISTANT (Groq API Engine)
+// 7. PRO AI ASSISTANT (Secure Node.js Proxy Route)
 async function sendMessage() {
     const inputEl = document.getElementById("user-msg");
     const messagesContainer = document.getElementById("chat-messages");
@@ -202,35 +200,21 @@ async function sendMessage() {
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
     try {
-        const url = "https://api.groq.com/openai/v1/chat/completions";
-        
-        const response = await fetch(url, {
+        // Request directed to local Node.js backend proxy
+        const response = await fetch("http://localhost:5000/api/chat", {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${GROQ_API_KEY}`,
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                model: "llama-3.3-70b-versatile",
-                messages: [
-                    {
-                        role: "system",
-                        content: "You are a concise, helpful Crypto Assistant integrated into a real-time crypto dashboard. Answer crypto market, price, or blockchain-related queries clearly."
-                    },
-                    {
-                        role: "user",
-                        content: userText
-                    }
-                ],
-                temperature: 0.7
-            })
+            body: JSON.stringify({ userText: userText })
         });
 
         const data = await response.json();
 
-        if (data.error) {
-            console.error("Groq API Error Detail:", data.error);
-            botMsgDiv.innerText = `API Error: ${data.error.message}`;
+        if (!response.ok || data.error) {
+            console.error("Backend Error Detail:", data);
+            const errDetail = typeof data.error === 'object' ? data.error.message : data.error;
+            botMsgDiv.innerText = `API Error: ${errDetail || "Failed to fetch response"}`;
         } else {
             const reply = data.choices?.[0]?.message?.content;
             botMsgDiv.innerText = reply || "No response received.";
