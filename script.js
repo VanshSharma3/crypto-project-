@@ -200,14 +200,14 @@ async function sendMessage() {
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
     try {
-        // Request directed to local Node.js backend proxy
-        const response = await fetch("http://localhost:5000/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ userText: userText })
-        });
+    // Request directed to live Render backend proxy
+    const response = await fetch("https://crypto-backend-grhg.onrender.com/api/chat", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ userText: userText })
+    });
 
         const data = await response.json();
 
